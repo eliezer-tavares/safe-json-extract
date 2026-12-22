@@ -1,62 +1,27 @@
 /**
  * safe-json-extract
  *
- * Author:
- * Eliezer Tavares de Oliveira
- *
- * License:
- * MIT
+ * Author: Eliezer Tavares de Oliveira
+ * License: MIT
  */
 
-function extractAllJson(input) {
+'use strict';
 
+const { extractAll } = require('./internal/extract');
+
+/**
+ * Extracts every valid JSON object present in the input, in order
+ * of appearance. Invalid candidates are skipped without blocking
+ * later ones; nested objects are salvaged from invalid parents.
+ *
+ * @param {string} input - Raw text, possibly containing prose.
+ * @returns {object[]} Parsed objects, possibly empty. Never throws.
+ */
+function extractAllJson(input) {
   if (typeof input !== 'string') {
     return [];
   }
-
-  const results = [];
-
-  let start = -1;
-  let depth = 0;
-
-  for (let i = 0; i < input.length; i++) {
-
-    const char = input[i];
-
-    if (char === '{') {
-
-      if (depth === 0) {
-        start = i;
-      }
-
-      depth++;
-    }
-
-    if (char === '}') {
-
-      depth--;
-
-      if (depth === 0 && start !== -1) {
-
-        const candidate =
-          input.slice(start, i + 1);
-
-        try {
-
-          results.push(
-            JSON.parse(candidate)
-          );
-
-        } catch {}
-
-      }
-
-    }
-
-  }
-
-  return results;
-
+  return extractAll(input, '{');
 }
 
 module.exports = extractAllJson;

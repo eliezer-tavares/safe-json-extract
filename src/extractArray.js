@@ -1,67 +1,30 @@
 /**
+ * safe-json-extract
+ *
+ * Author: Eliezer Tavares de Oliveira
+ * License: MIT
+ */
 
-* safe-json-extract
-*
-* Author:
-* Eliezer Tavares de Oliveira
-*
-* License:
-* MIT
-  */
+'use strict';
+
+const { extractFirst } = require('./internal/extract');
 
 /**
-
-* Extracts the first valid JSON array from text.
-*
-* Extrai o primeiro array JSON válido encontrado.
-*
-* @param {string} input
-* @returns {Array|null}
-  */
+ * Extracts the first valid JSON array from text.
+ * Extrai o primeiro array JSON válido encontrado.
+ *
+ * Brackets inside strings do not affect nesting, and an invalid
+ * candidate array does not block a later valid one.
+ *
+ * @param {string} input - Raw text, possibly containing prose.
+ * @returns {Array|null} The parsed array, or null when no valid
+ *   JSON array is present. Never throws.
+ */
 function extractArray(input) {
-
   if (typeof input !== 'string') {
     return null;
   }
-
-  const start = input.indexOf('[');
-
-  if (start === -1) {
-    return null;
-  }
-
-  let depth = 0;
-
-  for (let i = start; i < input.length; i++) {
-
-
-    const char = input[i];
-
-    if (char === '[') {
-      depth++;
-    }
-
-    if (char === ']') {
-      depth--;
-    }
-
-    if (depth === 0) {
-
-      const candidate =
-        input.slice(start, i + 1);
-
-      try {
-        return JSON.parse(candidate);
-      } catch {
-        return null;
-      }
-
-    }
-
-
-  }
-
-  return null;
+  return extractFirst(input, '[');
 }
 
 module.exports = extractArray;

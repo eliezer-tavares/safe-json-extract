@@ -7,7 +7,7 @@
 
 A production-grade, zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.
 
-**v1.1.0** Â· 12 functions Â· Node.js â‰¥ 18 Â· runs on Node.js, Bun, Deno and browsers
+**v1.2.0** Â· 12 functions Â· Node.js â‰¥ 18 Â· runs on Node.js, Bun, Deno and browsers
 
 ---
 
@@ -134,9 +134,9 @@ All 12 exported functions are pure, dependency-free and never throw.
 
 | Function | Description |
 | --- | --- |
-| `repairJson(text)` | Returns a repaired JSON string: converts single quotes to double quotes, removes trailing commas, strips markdown fences and trims whitespace. |
+| `repairJson(text)` | Token-level repair: single-quoted strings (apostrophes in text survive), unquoted keys, comments, trailing commas, markdown fences, Python-style literals, then truncation recovery and partial reconstruction. |
 | `recoverTruncatedJson(text)` | Balances unclosed braces by appending the missing `}` characters â€” for outputs cut off mid-object. |
-| `normalizeJson(obj)` | Returns a shallow copy of an object with all keys lowercased, for case-consistent access. |
+| `normalizeJson(obj)` | Recursive copy with all keys lowercased; colliding keys are preserved with a numeric suffix instead of overwriting. |
 
 ### High-level
 
@@ -225,6 +225,7 @@ Its goal is to make unpredictable outputs usable in production systems.
 | Document | Description |
 | --- | --- |
 | [Roadmap](docs/roadmap.md) | Single source of truth for current and upcoming versions |
+| [API reference](docs/api.md) | Full reference for all 12 exported functions |
 | [Architecture](docs/architecture.md) | Architecture specification and design vision |
 | [Changelog](CHANGELOG.md) | Notable changes per release |
 | [Contributing](CONTRIBUTING.md) | How to contribute |
@@ -258,7 +259,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 | Version | Status | Theme |
 | --- | --- | --- |
 | 1.1.0 | âœ… Released | Markdown support, multi-JSON extraction, truncation recovery, normalization |
-| 1.2.0 | ðŸ”œ Next | Advanced JSON recovery: nested structures, malformed objects, partial reconstruction |
+| 1.2.0 | Prepared | Advanced JSON recovery: string-aware scanning, token-level repair, truncation v2, partial reconstruction, edge-case corpus |
 | 2.0.0 | ðŸ”­ Planned | Streaming support: chunk parsing and real-time agent processing |
 | 3.0.0 | ðŸ’­ Exploring | Provider plugin system and structured adapters (OpenAI, Grok, Qwen, Claude) |
 
