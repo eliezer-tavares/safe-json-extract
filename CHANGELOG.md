@@ -9,19 +9,36 @@ and this project uses Semantic Versioning.
 
 ## [Unreleased]
 
+---
+
+## [1.2.0] - 2026-12-21
+
 ### Added
 
+- String-aware scanner shared by extraction, repair and recovery: braces and brackets inside strings no longer affect nesting, and an invalid candidate no longer blocks a later valid one
+- Token-level `repairJson`: single-quoted strings with escapes (apostrophes inside double-quoted text survive), unquoted and hyphenated keys, `//` and `/* */` comments outside strings, Python-style literals (`True`, `False`, `None`), raw control characters escaped
+- Truncation recovery v2: cut-off string values are closed, arrays and objects close in stack order, a final incomplete field or element is discarded, mismatched closers are fixed
+- Partial reconstruction and nested recovery: complete fields and elements are salvaged from an otherwise unparseable structure, recursively, so one broken element does not take its neighbours down
+- Recursive `normalizeJson`, including objects inside arrays, with a declared collision rule: first key wins the normalised name, later colliding keys are preserved with a numeric suffix (`name_2`, `name_3`, ...)
+- Public edge-case corpus (`test/fixtures/llm-outputs.json`) as the acceptance suite for every release, plus adversarial tests; 64 tests in total
+- API reference for all 12 functions in `docs/api.md`, with JSDoc on every exported function
 - `.gitattributes` enforcing LF line endings across platforms (prevents CRLF/LF churn between Windows and Linux)
 
 ### Changed
 
+- `parseLLMResponse` also extracts and repairs top-level arrays; whichever structure opens first wins
 - Documentation restructured: `docs/roadmap.md` is now the single source of truth for versions, and the README shows only a summary table linked to it
 - Historical planning document moved from `docs/v1.1.md` to `docs/releases/v1.1-plan.md`
 - README rewritten: proper CI badge (linked to the Actions page), npm/license/Node badges, full API reference covering all 12 exported functions, and a table of contents
 
 ### Fixed
 
+- `extractCodeBlock` fence regex matched a single backtick, leaving stray backticks in the returned content
 - CI workflow: corrected invalid YAML indentation in `.github/workflows/ci.yml` that made every run fail before any job could execute (runs #1–#3)
+
+### Security
+
+- `normalizeJson` and partial reconstruction assign untrusted keys without triggering the `__proto__` setter, so a crafted key cannot pollute the result's prototype
 
 ---
 
@@ -85,6 +102,7 @@ and this project uses Semantic Versioning.
 
 ---
 
-[Unreleased]: https://github.com/eliezer-tavares/safe-json-extract/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/eliezer-tavares/safe-json-extract/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/eliezer-tavares/safe-json-extract/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/eliezer-tavares/safe-json-extract/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eliezer-tavares/safe-json-extract/releases/tag/v1.0.0

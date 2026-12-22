@@ -46,19 +46,22 @@ Planning notes for this release are preserved in
 
 ## v1.2.0 — Advanced JSON recovery 🔜
 
+**Status:** implemented and tested on the `release/v1.2.0` branch;
+awaiting merge, tag and `npm publish` to become ✅.
+
 **Theme:** go from "repairs syntax" to "reconstructs structure".
 Incremental release — builds on the existing pipeline, no breaking changes.
 
-- [ ] Nested recovery — repair broken objects nested inside arrays and vice versa
-- [ ] Malformed object recovery — unquoted keys, single-quoted strings with escaped
+- [x] Nested recovery — repair broken objects nested inside arrays and vice versa
+- [x] Malformed object recovery — unquoted keys, single-quoted strings with escaped
       quotes, comments injected by the model
-- [ ] Partial reconstruction — salvage complete fields from an otherwise unparseable
+- [x] Partial reconstruction — salvage complete fields from an otherwise unparseable
       object instead of failing the whole result
-- [ ] Truncation recovery v2 — handle cut-off strings and arrays (current version
+- [x] Truncation recovery v2 — handle cut-off strings and arrays (current version
       only balances object braces)
-- [ ] Public edge-case corpus — a shared fixture suite of real broken LLM outputs,
+- [x] Public edge-case corpus — a shared fixture suite of real broken LLM outputs,
       used as the acceptance test for every release from now on
-- [ ] API reference for all 12 functions (JSDoc + generated docs)
+- [x] API reference for all 12 functions (JSDoc + generated docs)
 
 ## v2.0.0 — Streaming support 🔭
 

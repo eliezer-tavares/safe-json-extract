@@ -1,0 +1,77 @@
+[
+  {
+    "name": "plain object in prose",
+    "input": "Here is the result: {\"name\":\"Eliezer\",\"age\":42} Hope it helps!",
+    "expected": { "name": "Eliezer", "age": 42 }
+  },
+  {
+    "name": "markdown fenced json",
+    "input": "```json\n{\"ok\": true}\n```",
+    "expected": { "ok": true }
+  },
+  {
+    "name": "single quotes and trailing comma",
+    "input": "{'name': 'Eliezer', 'tags': ['a', 'b',],}",
+    "expected": { "name": "Eliezer", "tags": ["a", "b"] }
+  },
+  {
+    "name": "unquoted keys with comment",
+    "input": "{name: \"Eliezer\", /* generated */ age: 42}",
+    "expected": { "name": "Eliezer", "age": 42 }
+  },
+  {
+    "name": "apostrophe in name",
+    "input": "{\"name\": \"O'Brien\", \"city\": \"D'Angelo\"}",
+    "expected": { "name": "O'Brien", "city": "D'Angelo" }
+  },
+  {
+    "name": "braces inside string value",
+    "input": "{\"template\": \"Hello {name}, welcome }\", \"count\": 1}",
+    "expected": { "template": "Hello {name}, welcome }", "count": 1 }
+  },
+  {
+    "name": "truncated mid-string",
+    "input": "{\"summary\": \"The answer is incomple",
+    "expected": { "summary": "The answer is incomple" }
+  },
+  {
+    "name": "truncated mid-array",
+    "input": "{\"items\": [1, 2, 3",
+    "expected": { "items": [1, 2, 3] }
+  },
+  {
+    "name": "python literals",
+    "input": "{\"ok\": True, \"error\": None}",
+    "expected": { "ok": true, "error": null }
+  },
+  {
+    "name": "broken field salvaged",
+    "input": "{\"name\": \"Eliezer\", \"score\": @@, \"age\": 42}",
+    "expected": { "name": "Eliezer", "age": 42 }
+  },
+  {
+    "name": "array of objects, one broken",
+    "input": "[{\"a\": 1}, {oops}, {\"b\": 2}]",
+    "expected": [{ "a": 1 }, { "b": 2 }]
+  },
+  {
+    "name": "unicode and escapes",
+    "input": "{\"cidade\": \"São Paulo\", \"emoji\": \"\\u2603\", \"path\": \"C:\\\\temp\"}",
+    "expected": { "cidade": "São Paulo", "emoji": "☃", "path": "C:\\temp" }
+  },
+  {
+    "name": "large integer beyond float precision stays a number",
+    "input": "{\"id\": 9007199254740993}",
+    "expected": { "id": 9007199254740992 }
+  },
+  {
+    "name": "no json at all",
+    "input": "I cannot answer that question.",
+    "expected": null
+  },
+  {
+    "name": "empty input",
+    "input": "",
+    "expected": null
+  }
+]
