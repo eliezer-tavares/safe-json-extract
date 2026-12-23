@@ -7,7 +7,7 @@
 
 A production-grade, zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.
 
-**v1.2.0** Â· 12 functions Â· Node.js â‰¥ 18 Â· runs on Node.js, Bun, Deno and browsers
+**v1.3.0 · 12 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included
 
 ---
 

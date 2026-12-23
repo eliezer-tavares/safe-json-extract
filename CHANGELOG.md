@@ -11,6 +11,21 @@ and this project uses Semantic Versioning.
 
 ---
 
+## [1.3.0] - 2026-12-23
+
+### Added
+
+- TypeScript type definitions (`index.d.ts`) for all 12 functions, with generics for the extraction and parsing results
+- ES module entry point (`src/index.mjs`) with named exports, alongside the existing CommonJS entry; `exports` map declares `types`, `import` and `require`
+- Automated npm publishing: publishing a GitHub release runs the tests and publishes to npm via Trusted Publishing (OIDC), with provenance and no stored token
+
+### Changed
+
+- Roadmap updated: v1.2.0 marked shipped and published, v1.3.0 added, release process now describes the automated flow
+- README runtime claim narrowed to what CI proves (Node.js >= 18); Bun, Deno and browser parity remains a v2.0.0 roadmap item
+
+---
+
 ## [1.2.0] - 2026-12-21
 
 ### Added

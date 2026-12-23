@@ -44,10 +44,9 @@ Resilience to the formats LLMs actually produce.
 Planning notes for this release are preserved in
 [`docs/releases/v1.1-plan.md`](releases/v1.1-plan.md).
 
-## v1.2.0 — Advanced JSON recovery 🔜
+## v1.2.0 — Advanced JSON recovery ✅
 
-**Status:** implemented and tested on the `release/v1.2.0` branch;
-awaiting merge, tag and `npm publish` to become ✅.
+**Released:** 2026-12-23 · published on npm as `safe-json-extract@1.2.0`
 
 **Theme:** go from "repairs syntax" to "reconstructs structure".
 Incremental release — builds on the existing pipeline, no breaking changes.
@@ -62,6 +61,16 @@ Incremental release — builds on the existing pipeline, no breaking changes.
 - [x] Public edge-case corpus — a shared fixture suite of real broken LLM outputs,
       used as the acceptance test for every release from now on
 - [x] API reference for all 12 functions (JSDoc + generated docs)
+
+## v1.3.0 — TypeScript and ESM ✅
+
+**Released:** 2026-12-23 · published on npm as `safe-json-extract@1.3.0`
+
+Adoption release — no core changes, no breaking changes.
+
+- [x] TypeScript type definitions for all 12 functions
+- [x] ES module entry point with named exports, CommonJS kept
+- [x] Automated npm publishing from GitHub releases via Trusted Publishing
 
 ## v2.0.0 — Streaming support 🔭
 
@@ -99,6 +108,9 @@ To keep the library small, deterministic and dependency-free, it will **not**:
 ## Release process
 
 1. Work lands against `[Unreleased]` in [`CHANGELOG.md`](../CHANGELOG.md)
-2. On release day: rename `[Unreleased]` → `[x.y.z] - date`, update this file's
-   status icons, tag `x.y.z` and `npm publish`
+2. On release day: bump `package.json`, rename `[Unreleased]` → `[x.y.z] - date`,
+   update this file's status icons, merge, then publish a GitHub release
+   tagged `vx.y.z`. The `publish.yml` workflow checks the tag against
+   `package.json`, runs the tests and publishes to npm via Trusted
+   Publishing (OIDC, provenance, no stored token)
 3. Every feature PR must reference the roadmap item it implements

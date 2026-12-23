@@ -1,7 +1,8 @@
 # API reference
 
 All 12 exported functions are pure, dependency-free and never throw
-on string input. The package is CommonJS, Node.js >= 18.
+on string input. The package ships CommonJS and ESM entry points with TypeScript
+type definitions, Node.js >= 18.
 
 ```javascript
 const {

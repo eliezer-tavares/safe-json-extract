@@ -1,14 +1,19 @@
 {
   "name": "safe-json-extract",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.",
   "main": "src/index.js",
   "type": "commonjs",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    }
   },
   "files": [
     "src",
+    "index.d.ts",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -49,5 +54,6 @@
   },
   "scripts": {
     "test": "node --test"
-  }
+  },
+  "types": "index.d.ts"
 }
