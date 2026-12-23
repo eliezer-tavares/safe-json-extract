@@ -1,4 +1,7 @@
-﻿# safe-json-extract
+# safe-json-extract
+
+[English](README.md) · [Português](README.pt-BR.md)
+
 
 [![CI](https://github.com/eliezer-tavares/safe-json-extract/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eliezer-tavares/safe-json-extract/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/safe-json-extract.svg)](https://www.npmjs.com/package/safe-json-extract)
@@ -7,7 +10,7 @@
 
 A production-grade, zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.
 
-**v1.2.0** Â· 12 functions Â· Node.js â‰¥ 18 Â· runs on Node.js, Bun, Deno and browsers
+**v1.3.0 · 12 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included**
 
 ---
 
@@ -204,10 +207,9 @@ Its goal is to make unpredictable outputs usable in production systems.
 
 ## Compatibility
 
-- Node.js â‰¥ 18 (LTS)
-- Bun
-- Deno
-- Browser environments
+- Node.js >= 18 (LTS), proven by CI on Node 18, 20 and 22
+- CommonJS and ESM entry points, TypeScript definitions included
+- Bun, Deno and browser parity is a v2.0.0 roadmap item, not yet proven by CI
 
 ---
 
@@ -228,6 +230,7 @@ Its goal is to make unpredictable outputs usable in production systems.
 | [API reference](docs/api.md) | Full reference for all 12 exported functions |
 | [Architecture](docs/architecture.md) | Architecture specification and design vision |
 | [Changelog](CHANGELOG.md) | Notable changes per release |
+| [Architecture decisions](docs/adr/README.md) | ADRs: why the architecture looks the way it does |
 | [Contributing](CONTRIBUTING.md) | How to contribute |
 | [Security](SECURITY.md) | Security policy |
 
@@ -259,7 +262,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 | Version | Status | Theme |
 | --- | --- | --- |
 | 1.1.0 | âœ… Released | Markdown support, multi-JSON extraction, truncation recovery, normalization |
-| 1.2.0 | Prepared | Advanced JSON recovery: string-aware scanning, token-level repair, truncation v2, partial reconstruction, edge-case corpus |
+| 1.2.0 | Released | Advanced JSON recovery: string-aware scanning, token-level repair, truncation v2, partial reconstruction, edge-case corpus |
+| 1.3.0 | Released | TypeScript definitions, ESM entry point, automated npm publishing |
 | 2.0.0 | ðŸ”­ Planned | Streaming support: chunk parsing and real-time agent processing |
 | 3.0.0 | ðŸ’­ Exploring | Provider plugin system and structured adapters (OpenAI, Grok, Qwen, Claude) |
 

@@ -442,75 +442,28 @@ The library only processes strings.
 
 # Versioning
 
-Semantic Versioning
+Semantic Versioning. The single source of truth for versions is
+`docs/roadmap.md`; this section only summarises the shape.
 
-1.0.0
+1.0.0 — Core functionality.
+1.1.0 — Markdown support and multi-JSON extraction.
+1.2.0 — Advanced JSON recovery: string-aware scanning, token-level
+repair, truncation recovery v2, partial reconstruction, edge-case corpus.
+1.3.0 — TypeScript definitions, ESM entry point, automated npm
+publishing via Trusted Publishing.
+2.0.0 — Streaming support (planned, breaking: incremental pipeline).
+3.0.0 — Provider ecosystem (exploring).
 
-Initial stable release.
-
-1.0.1
-
-Bug fixes.
-
-1.1.0
-
-New features.
-
-2.0.0
-
-Breaking changes.
+Architecture decisions are recorded in `docs/adr/`.
 
 ---
 
 # Quality Targets
 
-Version 1.0 goals:
-
-* Less than 300 lines of core logic
-* Zero runtime dependencies
-* 100% JavaScript
-* Greater than 95% test coverage
-* Browser compatible
-* Node LTS compatible
-* Bun compatible
-* Deno compatible
-
----
-
-# Long-Term Roadmap
-
-## v1.0
-
-Core functionality
-
-* extractJson
-* extractArray
-* safeParse
-* repairJson
-* isJson
-
-## v1.1
-
-Markdown support
-
-* extractCodeBlock
-* normalizeJson
-
-## v2.0
-
-Advanced JSON recovery
-
-* nested recovery
-* malformed object recovery
-* partial reconstruction
-
-## v3.0
-
-Streaming support
-
-* streaming extraction
-* chunk parsing
-* real-time agent processing
+* Zero runtime dependencies (ADR-001)
+* 100% JavaScript, small enough to audit
+* Node.js >= 18, proven by CI on Node 18, 20 and 22
+* Bun, Deno and browser parity: v2.0.0 roadmap item, not yet proven
 
 ---
 
