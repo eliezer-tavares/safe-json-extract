@@ -1,5 +1,8 @@
 # API reference
 
+[English](api.md) · [Português](api.pt-BR.md)
+
+
 All 12 exported functions are pure, dependency-free and never throw
 on string input. The package ships CommonJS and ESM entry points with TypeScript
 type definitions, Node.js >= 18.

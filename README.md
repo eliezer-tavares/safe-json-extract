@@ -1,4 +1,7 @@
-﻿# safe-json-extract
+# safe-json-extract
+
+[English](README.md) · [Português](README.pt-BR.md)
+
 
 [![CI](https://github.com/eliezer-tavares/safe-json-extract/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eliezer-tavares/safe-json-extract/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/safe-json-extract.svg)](https://www.npmjs.com/package/safe-json-extract)
@@ -7,7 +10,7 @@
 
 A production-grade, zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.
 
-**v1.3.0 · 12 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included
+**v1.3.0 · 12 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included**
 
 ---
 

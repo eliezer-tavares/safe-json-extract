@@ -1,5 +1,8 @@
 # ADR-001: Zero runtime dependencies
 
+[English](ADR-001-zero-dependencies.md) · [Português](ADR-001-zero-dependencies.pt-BR.md)
+
+
 - Status: Accepted
 - Date: 2026-06-25
 

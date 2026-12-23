@@ -1,5 +1,8 @@
 # Architecture Decision Records
 
+[English](README.md) · [Português](README.pt-BR.md)
+
+
 Decisions that shape this library, recorded when they were made.
 The roadmap (`docs/roadmap.md`) says what ships in each version;
 these records say why the architecture looks the way it does.

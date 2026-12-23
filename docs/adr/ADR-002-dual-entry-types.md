@@ -1,5 +1,8 @@
 # ADR-002: Dual CommonJS and ESM entry points with TypeScript definitions
 
+[English](ADR-002-dual-entry-types.md) · [Português](ADR-002-dual-entry-types.pt-BR.md)
+
+
 - Status: Accepted
 - Date: 2026-12-23
 

@@ -1,5 +1,8 @@
 # ADR-003: Automated npm publishing via Trusted Publishing
 
+[English](ADR-003-trusted-publishing.md) · [Português](ADR-003-trusted-publishing.pt-BR.md)
+
+
 - Status: Accepted
 - Date: 2026-12-23
 

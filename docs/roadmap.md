@@ -1,5 +1,8 @@
 # Roadmap
 
+[English](roadmap.md) · [Português](roadmap.pt-BR.md)
+
+
 > **This is the single source of truth for the project's versions.**
 > The README only shows a summary table and links here. When plans change,
 > update this file first — never fork the roadmap into other documents.
