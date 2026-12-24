@@ -9,6 +9,29 @@ and this project uses Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Streaming support (v2.0.0 roadmap): `createJsonStreamParser`,
+  `parseJsonStream` and `collectJsonStream`. Chunks may cut the text
+  anywhere — inside strings, numbers, literals or nested structures —
+  and partial results are stable: a field or element is only reported
+  once its value is complete, so partials never need retraction.
+  Sources: `ReadableStream`, async iterables, sync iterables, a single
+  string or bytes; byte chunks split inside a UTF-8 character are
+  reassembled with `TextDecoder`. Multiple structures in one stream
+  each emit a `complete` event; a truncated stream is recovered at
+  `end()`. Options: `emitPartial`, `maxBufferSize`, and `onEvent` on
+  `collectJsonStream`
+- TypeScript definitions and ESM named exports for the streaming API;
+  22 new tests (86 total)
+- ADR-004 recording the streaming design and the stable-partial rule
+
+### Changed
+
+- 15 exported functions (the original 12 unchanged); version bumped to
+  2.0.0 for the streaming major, per the roadmap. No breaking change to
+  the 1.x API
+
 ---
 
 ## [1.3.0] - 2026-12-23

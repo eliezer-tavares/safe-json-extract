@@ -10,7 +10,7 @@
 
 A production-grade, zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.
 
-**v1.3.0 · 12 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included**
+**v2.0.0 · 15 functions · Node.js >= 18 · CommonJS and ESM · TypeScript types included · streaming**
 
 ---
 
@@ -113,7 +113,7 @@ Output:
 
 ## API
 
-All 12 exported functions are pure, dependency-free and never throw.
+All 15 exported functions are dependency-free and never throw. The 12 whole-string functions are pure; the 3 streaming functions are stateful by design.
 
 ### Extraction
 
@@ -146,6 +146,23 @@ All 12 exported functions are pure, dependency-free and never throw.
 | Function | Description |
 | --- | --- |
 | `parseLLMResponse(text)` | The recommended entry point. Runs the full pipeline: direct extraction first, repair flow as fallback. Returns `{ ok, repaired, sourceType, data }`. |
+
+### Streaming (v2.0.0)
+
+Parse the answer while it is still being generated. Chunks may cut anywhere; partial results are stable — a field is only reported once its value is complete, so partials never need retraction.
+
+| Function | Description |
+| --- | --- |
+| `createJsonStreamParser(options?)` | Incremental parser: `push(chunk)` / `end()` return `partial` / `complete` / `error` events. |
+| `parseJsonStream(source, options?)` | Async generator over a `ReadableStream`, async/sync iterable, string or bytes. |
+| `collectJsonStream(source, options?)` | Consumes the stream, resolves with the last complete result and event counts. |
+
+```javascript
+for await (const event of parseJsonStream(response.body)) {
+  if (event.type === 'partial') render(event.data);
+  if (event.type === 'complete') runTool(event.data);
+}
+```
 
 ---
 
@@ -209,7 +226,7 @@ Its goal is to make unpredictable outputs usable in production systems.
 
 - Node.js >= 18 (LTS), proven by CI on Node 18, 20 and 22
 - CommonJS and ESM entry points, TypeScript definitions included
-- Bun, Deno and browser parity is a v2.0.0 roadmap item, not yet proven by CI
+- Streaming API built only on async iterators, `ReadableStream` readers and `TextDecoder`, so the same code runs in browsers, Bun and Deno; Node.js is CI-proven, the others follow by construction
 
 ---
 
@@ -227,7 +244,7 @@ Its goal is to make unpredictable outputs usable in production systems.
 | Document | Description |
 | --- | --- |
 | [Roadmap](docs/roadmap.md) | Single source of truth for current and upcoming versions |
-| [API reference](docs/api.md) | Full reference for all 12 exported functions |
+| [API reference](docs/api.md) | Full reference for all 15 exported functions |
 | [Architecture](docs/architecture.md) | Architecture specification and design vision |
 | [Changelog](CHANGELOG.md) | Notable changes per release |
 | [Architecture decisions](docs/adr/README.md) | ADRs: why the architecture looks the way it does |
@@ -264,7 +281,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 | 1.1.0 | âœ… Released | Markdown support, multi-JSON extraction, truncation recovery, normalization |
 | 1.2.0 | Released | Advanced JSON recovery: string-aware scanning, token-level repair, truncation v2, partial reconstruction, edge-case corpus |
 | 1.3.0 | Released | TypeScript definitions, ESM entry point, automated npm publishing |
-| 2.0.0 | ðŸ”­ Planned | Streaming support: chunk parsing and real-time agent processing |
+| 2.0.0 | Next | Streaming support: stable partial results and real-time agent processing |
 | 3.0.0 | ðŸ’­ Exploring | Provider plugin system and structured adapters (OpenAI, Grok, Qwen, Claude) |
 
 âž¡ï¸ **Full roadmap with details:** [docs/roadmap.md](docs/roadmap.md)

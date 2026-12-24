@@ -451,7 +451,7 @@ Semantic Versioning. The single source of truth for versions is
 repair, truncation recovery v2, partial reconstruction, edge-case corpus.
 1.3.0 — TypeScript definitions, ESM entry point, automated npm
 publishing via Trusted Publishing.
-2.0.0 — Streaming support (planned, breaking: incremental pipeline).
+2.0.0 — Streaming support: incremental parser with stable partial results (ADR-004), original 12 functions unchanged.
 3.0.0 — Provider ecosystem (exploring).
 
 Architecture decisions are recorded in `docs/adr/`.
@@ -463,7 +463,7 @@ Architecture decisions are recorded in `docs/adr/`.
 * Zero runtime dependencies (ADR-001)
 * 100% JavaScript, small enough to audit
 * Node.js >= 18, proven by CI on Node 18, 20 and 22
-* Bun, Deno and browser parity: v2.0.0 roadmap item, not yet proven
+* Bun, Deno and browser parity for streaming: by construction (async iterators, ReadableStream, TextDecoder), not CI-proven
 
 ---
 

@@ -3,8 +3,9 @@
 [English](api.md) · [Português](api.pt-BR.md)
 
 
-Todas as 12 funções exportadas são puras, sem dependências e nunca lançam exceção
-com entrada string. O pacote traz pontos de entrada CommonJS e ESM com definições
+Todas as 15 funções exportadas são sem dependências e nunca lançam exceção
+com entrada string. As 12 funções de string inteira são puras; as 3 de
+streaming têm estado por desenho (ADR-004). O pacote traz pontos de entrada CommonJS e ESM com definições
 de tipos TypeScript, Node.js >= 18.
 
 ```javascript
@@ -13,7 +14,8 @@ const {
   extractCodeBlock, extractAllCodeBlocks,
   isJson, safeParse,
   repairJson, recoverTruncatedJson, normalizeJson,
-  parseLLMResponse
+  parseLLMResponse,
+  createJsonStreamParser, parseJsonStream, collectJsonStream
 } = require('safe-json-extract');
 ```
 
@@ -127,3 +129,60 @@ pipeline de reparo roda. Retorna:
   error: string       // present when ok is false
 }
 ```
+
+## Streaming (v2.0.0)
+
+Parseie a resposta enquanto ela ainda está sendo gerada. Os chunks
+podem cortar o texto em qualquer lugar — dentro de uma string, de um
+número, de um literal ou de uma estrutura aninhada. Os resultados
+parciais são **estáveis**: um campo ou elemento só é reportado quando
+seu valor está completo, então um parcial nunca precisa ser retirado
+quando mais chunks chegam.
+
+### `createJsonStreamParser(options?) -> parser`
+
+Parser incremental. `parser.push(chunk)` aceita chunk string,
+`Uint8Array` ou `ArrayBuffer` e retorna um array de eventos;
+`parser.end()` descarrega e retorna os eventos finais;
+`parser.buffered()` retorna o texto ainda não consumido.
+
+### `parseJsonStream(source, options?) -> AsyncGenerator<event>`
+
+Emite eventos de um `ReadableStream`, de um iterável assíncrono, de
+um iterável síncrono de chunks, de uma string única ou de bytes.
+Sair do laço cancela o leitor do `ReadableStream`.
+
+```javascript
+for await (const event of parseJsonStream(response.body)) {
+  if (event.type === 'partial') render(event.data);   // estável até aqui
+  if (event.type === 'complete') runTool(event.data); // final
+}
+```
+
+### `collectJsonStream(source, options?) -> Promise<result>`
+
+Consome o stream inteiro e resolve com o último resultado completo:
+`{ ok, repaired, sourceType, data, partials, completes }`.
+`options.onEvent` recebe cada evento conforme acontece.
+
+### Eventos e opções
+
+```javascript
+{
+  type: 'partial' | 'complete' | 'error',
+  ok: boolean,
+  complete: boolean,   // verdadeiro só em 'complete'
+  data: *,             // presente em partial/complete
+  text: string,        // texto da estrutura por trás do evento
+  repaired: boolean,
+  sourceType: 'json' | 'repaired-json' | 'unknown',
+  error: string        // presente só em 'error'
+}
+```
+
+Opções: `emitPartial` (padrão `true`) e `maxBufferSize` (padrão
+`Infinity`) limitando o texto em buffer de uma estrutura. Várias
+estruturas num stream emitem `complete` cada uma; um stream truncado
+é recuperado no `end()` e marcado `repaired: true`. Chunks de bytes
+cortados dentro de um caractere UTF-8 são remontados. Chunks e fontes
+inválidos produzem eventos `error` em vez de lançar exceção.

@@ -1,6 +1,7 @@
 /**
  * Type definitions for safe-json-extract.
- * All functions are pure, dependency-free and never throw on string input.
+ * All functions are dependency-free and never throw on string input.
+ * The streaming functions are stateful by design (see ADR-004).
  */
 
 export interface CodeBlock {
@@ -41,6 +42,59 @@ export function normalizeJson<T>(value: T): T;
 /** High-level pipeline: extract first, repair as fallback. */
 export function parseLLMResponse<T = unknown>(text: string): ParseLLMResponseResult<T>;
 
+export interface JsonStreamEvent<T = unknown> {
+  type: 'partial' | 'complete' | 'error';
+  ok: boolean;
+  complete: boolean;
+  data?: T;
+  text: string;
+  repaired: boolean;
+  sourceType: string;
+  error?: string;
+}
+
+export interface JsonStreamOptions {
+  emitPartial?: boolean;
+  maxBufferSize?: number;
+}
+
+export interface JsonStreamParser<T = unknown> {
+  push(chunk: string | Uint8Array | ArrayBuffer): JsonStreamEvent<T>[];
+  end(): JsonStreamEvent<T>[];
+  buffered(): string;
+}
+
+export type JsonStreamSource =
+  | string
+  | Uint8Array
+  | ArrayBuffer
+  | ReadableStream<Uint8Array | string>
+  | AsyncIterable<string | Uint8Array | ArrayBuffer>
+  | Iterable<string | Uint8Array | ArrayBuffer>;
+
+export type CollectJsonStreamResult<T = unknown> =
+  | { ok: true; repaired: boolean; sourceType: string; data: T;
+      partials: number; completes: number }
+  | { ok: false; repaired: boolean; sourceType: string; error: string;
+      partials: number; completes: number };
+
+/** Incremental parser: push chunks, receive stable partial events. */
+export function createJsonStreamParser<T = unknown>(
+  options?: JsonStreamOptions
+): JsonStreamParser<T>;
+/** Yields partial/complete events from a stream or chunk iterable. */
+export function parseJsonStream<T = unknown>(
+  source: JsonStreamSource,
+  options?: JsonStreamOptions
+): AsyncGenerator<JsonStreamEvent<T>>;
+/** Consumes a stream and resolves with the last complete result. */
+export function collectJsonStream<T = unknown>(
+  source: JsonStreamSource,
+  options?: JsonStreamOptions & {
+    onEvent?: (event: JsonStreamEvent<T>) => void;
+  }
+): Promise<CollectJsonStreamResult<T>>;
+
 declare const safeJsonExtract: {
   extractJson: typeof extractJson;
   extractArray: typeof extractArray;
@@ -54,6 +108,9 @@ declare const safeJsonExtract: {
   recoverTruncatedJson: typeof recoverTruncatedJson;
   normalizeJson: typeof normalizeJson;
   parseLLMResponse: typeof parseLLMResponse;
+  createJsonStreamParser: typeof createJsonStreamParser;
+  parseJsonStream: typeof parseJsonStream;
+  collectJsonStream: typeof collectJsonStream;
 };
 
 export default safeJsonExtract;
