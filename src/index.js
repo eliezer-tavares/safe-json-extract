@@ -44,6 +44,15 @@ module.exports = {
     require('./extractAllCodeBlocks'),
 
   parseLLMResponse:
-    require('./parseLLMResponse')
+    require('./parseLLMResponse'),
+
+  createJsonStreamParser:
+    require('./stream').createJsonStreamParser,
+
+  parseJsonStream:
+    require('./stream').parseJsonStream,
+
+  collectJsonStream:
+    require('./stream').collectJsonStream
 
 };

@@ -15,7 +15,10 @@ export const {
   repairJson,
   recoverTruncatedJson,
   normalizeJson,
-  parseLLMResponse
+  parseLLMResponse,
+  createJsonStreamParser,
+  parseJsonStream,
+  collectJsonStream
 } = pkg;
 
 export default pkg;

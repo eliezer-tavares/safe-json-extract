@@ -10,7 +10,7 @@
 
 Uma biblioteca JavaScript de nível de produção, sem dependências, para extrair, reparar e parsear JSON de saídas geradas por LLM com segurança.
 
-**v1.3.0 · 12 funções · Node.js >= 18 · CommonJS e ESM · tipos TypeScript incluídos**
+**v2.0.0 · 15 funções · Node.js >= 18 · CommonJS e ESM · tipos TypeScript incluídos · streaming**
 
 ---
 
@@ -113,7 +113,7 @@ Saída:
 
 ## API
 
-Todas as 12 funções exportadas são puras, sem dependências e nunca lançam exceção.
+Todas as 15 funções exportadas são sem dependências e nunca lançam exceção. As 12 funções de string inteira são puras; as 3 de streaming têm estado por desenho.
 
 ### Extração
 
@@ -146,6 +146,23 @@ Todas as 12 funções exportadas são puras, sem dependências e nunca lançam e
 | Função | Descrição |
 | --- | --- |
 | `parseLLMResponse(text)` | O ponto de entrada recomendado. Executa o pipeline completo: extração direta primeiro, fluxo de reparo como alternativa. Retorna `{ ok, repaired, sourceType, data }`. |
+
+### Streaming (v2.0.0)
+
+Parseie a resposta enquanto ela ainda está sendo gerada. Os chunks podem cortar em qualquer lugar; os resultados parciais são estáveis — um campo só é reportado quando seu valor está completo, então parciais nunca precisam ser retirados.
+
+| Função | Descrição |
+| --- | --- |
+| `createJsonStreamParser(options?)` | Parser incremental: `push(chunk)` / `end()` retornam eventos `partial` / `complete` / `error`. |
+| `parseJsonStream(source, options?)` | Gerador assíncrono sobre `ReadableStream`, iterável assíncrono/síncrono, string ou bytes. |
+| `collectJsonStream(source, options?)` | Consome o stream, resolve com o último resultado completo e a contagem de eventos. |
+
+```javascript
+for await (const event of parseJsonStream(response.body)) {
+  if (event.type === 'partial') render(event.data);
+  if (event.type === 'complete') runTool(event.data);
+}
+```
 
 ---
 
@@ -209,7 +226,7 @@ Seu objetivo é tornar saídas imprevisíveis utilizáveis em sistemas de produ�
 
 - Node.js >= 18 (LTS), provado pelo CI em Node 18, 20 e 22
 - Pontos de entrada CommonJS e ESM, definições TypeScript incluídas
-- Paridade com Bun, Deno e navegador é um item do roadmap da v2.0.0, ainda não provada pelo CI
+- API de streaming construída só sobre iteradores assíncronos, leitores de `ReadableStream` e `TextDecoder`, então o mesmo código roda em navegadores, Bun e Deno; Node.js provado pelo CI, os demais por construção
 
 ---
 
@@ -227,7 +244,7 @@ Seu objetivo é tornar saídas imprevisíveis utilizáveis em sistemas de produ�
 | Documento | Descrição |
 | --- | --- |
 | [Roadmap](docs/roadmap.pt-BR.md) | Única fonte da verdade para as versões atuais e futuras |
-| [Referência da API](docs/api.pt-BR.md) | Referência completa das 12 funções exportadas |
+| [Referência da API](docs/api.pt-BR.md) | Referência completa das 15 funções exportadas |
 | [Arquitetura](docs/architecture.md) | Especificação da arquitetura e visão de design |
 | [Changelog](CHANGELOG.md) | Mudanças notáveis por release |
 | [Decisões de arquitetura](docs/adr/README.pt-BR.md) | ADRs: por que a arquitetura é do jeito que é |
@@ -264,7 +281,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para as diretrizes.
 | 1.1.0 | ✅ Lançada | Suporte a markdown, extração de múltiplos JSON, recuperação de truncamento, normalização |
 | 1.2.0 | Lançada | Recuperação avançada de JSON: scanner que respeita strings, reparo por tokens, truncamento v2, reconstrução parcial, corpus de casos extremos |
 | 1.3.0 | Lançada | Definições TypeScript, ponto de entrada ESM, publicação automática no npm |
-| 2.0.0 | 🔭 Planejada | Suporte a streaming: parsing de chunks e processamento de agentes em tempo real |
+| 2.0.0 | Próxima | Suporte a streaming: resultados parciais estáveis e processamento de agentes em tempo real |
 | 3.0.0 | 💭 Explorando | Sistema de plugins de provedores e adaptadores estruturados (OpenAI, Grok, Qwen, Claude) |
 
 ➡️ **Roadmap completo com detalhes:** [docs/roadmap.pt-BR.md](docs/roadmap.pt-BR.md)

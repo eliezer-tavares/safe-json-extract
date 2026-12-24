@@ -75,17 +75,19 @@ Release de adoção — sem mudanças no núcleo, sem mudanças que quebram comp
 - [x] Ponto de entrada ES module com exports nomeados, CommonJS mantido
 - [x] Publicação automática no npm a partir de releases do GitHub via Trusted Publishing
 
-## v2.0.0 — Suporte a streaming 🔭
+## v2.0.0 — Suporte a streaming 🔜
 
 **Tema:** parsear a resposta enquanto ela ainda está sendo gerada.
 Isso muda o pipeline central (máquina de estados incremental em vez de parsing
 da string inteira), e é por isso que é uma versão maior.
 
-- [ ] Extração em streaming — consumir um `ReadableStream`/iterador assíncrono de chunks
-- [ ] Parsing de chunks — emitir resultados parciais estáveis conforme o stream chega
-- [ ] Processamento de agentes em tempo real — pensado para tool-calls que não podem esperar
+- [x] Extração em streaming — consumir um `ReadableStream`/iterador assíncrono de chunks
+- [x] Parsing de chunks — emitir resultados parciais estáveis conforme o stream chega
+- [x] Processamento de agentes em tempo real — pensado para tool-calls que não podem esperar
       a resposta completa
-- [ ] Paridade navegador + Bun + Deno para a API de streaming
+- [x] Paridade navegador + Bun + Deno para a API de streaming — construída só sobre
+      iteradores assíncronos, leitores de `ReadableStream` e `TextDecoder`;
+      Node.js >= 18 provado pelo CI, demais runtimes por construção
 
 ## v3.0.0 — Ecossistema de provedores 💭
 

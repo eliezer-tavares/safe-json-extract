@@ -1,6 +1,6 @@
 {
   "name": "safe-json-extract",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "A zero-dependency JavaScript library for safely extracting, repairing, and parsing JSON from LLM-generated outputs.",
   "main": "src/index.js",
   "type": "commonjs",
@@ -33,7 +33,10 @@
     "ai",
     "llm-output",
     "json-repair",
-    "data-extraction"
+    "data-extraction",
+    "streaming",
+    "stream-parser",
+    "tool-calls"
   ],
   "author": {
     "name": "Eliezer Tavares de Oliveira",

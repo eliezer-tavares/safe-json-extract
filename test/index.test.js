@@ -66,4 +66,19 @@ test('public api exports', () => {
         'function'
     );
 
+    assert.strictEqual(
+        typeof api.createJsonStreamParser,
+        'function'
+    );
+
+    assert.strictEqual(
+        typeof api.parseJsonStream,
+        'function'
+    );
+
+    assert.strictEqual(
+        typeof api.collectJsonStream,
+        'function'
+    );
+
 });
