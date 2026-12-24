@@ -1,5 +1,8 @@
 # safe-json-extract
 
+![safe-json-extract — extrai e repara JSON de saídas de LLM / extracts and repairs JSON from LLM outputs](docs/assets/safe-json-extract-banner.jpg)
+
+
 [English](README.md) · [Português](README.pt-BR.md)
 
 
