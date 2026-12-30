@@ -294,3 +294,18 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para as diretrizes.
 ## Nota final
 
 Se você já recebeu uma resposta de LLM que é "quase JSON, mas não exatamente válida", esta biblioteca foi feita para esse problema exato.
+
+## Patrocínio
+
+Se este projeto ajuda você, considere apoiar o desenvolvimento:
+
+- GitHub Sponsors: https://github.com/sponsors/eliezer-tavares
+- Pix: pix@eliezertavaresdeoliveira.com
+
+
+## Sponsorship
+
+If this project helps you, consider supporting its development:
+
+- GitHub Sponsors: https://github.com/sponsors/eliezer-tavares
+- Pix: pix@eliezertavaresdeoliveira.com
