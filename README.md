@@ -295,3 +295,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 If you have ever received an LLM response that is "almost JSON but not quite valid", this library was built for that exact problem.
 
+## Patrocínio
+
+Se este projeto ajuda você, considere apoiar o desenvolvimento:
+
+- GitHub Sponsors: https://github.com/sponsors/eliezer-tavares
+- Pix: pix@eliezertavaresdeoliveira.com
+
+
+## Sponsorship
+
+If this project helps you, consider supporting its development:
+
+- GitHub Sponsors: https://github.com/sponsors/eliezer-tavares
+- Pix: pix@eliezertavaresdeoliveira.com
